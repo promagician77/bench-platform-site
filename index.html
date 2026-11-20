@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Deduction benchmarking platform: working demo</title>
+<meta name="description" content="Working demo of a secure benchmarking survey and analytics platform for a professional association.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="land">
+<a class="skip" href="#parts">Skip to the demo parts</a>
+<header class="land-top">
+  <span class="brand"><i aria-hidden="true"></i>Benchmark Portal <small>working demo</small></span>
+  <nav aria-label="Page sections"><a href="#parts">What it covers</a><a href="#measured">Measured</a><a href="#architecture">Architecture</a><a href="#documents">Documents</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">A benchmarking survey members can trust with their numbers</h1>
+    <p class="lede">The whole cycle works here: members fill in the survey, the association publishes peer benchmarks, and no company can see or work out another company’s figures. It runs in your browser with invented data.</p>
+    <div class="row">
+      <a class="btn primary" href="app.html#/login?as=priya&next=%2Fdashboard">Open as a member company</a>
+      <a class="btn" href="app.html#/login?as=dana&next=%2Fadmin">Open as the association</a>
+    </div>
+    <p class="accounts">Four demo accounts are one click away on the sign-in page: company lead, contributor, association admin and read-only analyst. <b>Reset demo data</b> in the top bar starts over.</p>
+  </div>
+  <img src="img/dashboard.png" width="2040" height="1290" alt="Member dashboard: each measure shows the company's value, the peer median, the middle half of peers and the company's percentile, with a range bar.">
+</section>
+
+<section class="band" id="parts" aria-labelledby="parts-h">
+  <h2 id="parts-h">Every part of the brief, working</h2>
+  <p class="sub">Each card opens the demo at that part, signed in as the right person. The line in green is what I measured, not what I expect.</p>
+  <div class="parts">
+    <article class="part">
+      <h3>Survey with save and return</h3>
+      <p class="muted" style="margin:0">Four sections with currency, percent, number, dropdown and text fields. Answers save as people type, with last year shown beside each one.</p>
+      <ul><li>Field checks as they type: type, range, decimal places</li><li>Rules across fields, such as shares that must add to 100%</li><li>Year-on-year warnings when a figure moves more than half</li><li>Review page lists what is missing before submitting</li></ul>
+      <p class="proof">Measured: an answer saved in 631 ms (including the 600 ms typing pause) and was still there after sign-out and a full reload.</p>
+      <a class="btn sm" href="app.html#/login?as=sam&next=%2Fsurvey">Fill it in as a contributor</a>
+    </article>
+    <article class="part">
+      <h3>Admins change the survey without a developer</h3>
+      <p class="muted" style="margin:0">Add, edit, reorder, hide or remove questions and sections, and write validation rules in plain formulas that are checked as you type.</p>
+      <ul><li>A question is tied to a stable measure, so rewording it keeps trends intact</li><li>Answered questions are hidden, never deleted</li><li>Copy last year’s survey to start the next one</li><li>Every change goes to the audit log</li></ul>
+      <p class="proof">Measured: a question added, moved and reworded in the browser reached the participant’s form at once, with its new rule enforced.</p>
+      <a class="btn sm" href="app.html#/login?as=dana&next=%2Fadmin%2Fbuilder%3Fyear%3D2026">Open the builder as the admin</a>
+    </article>
+    <article class="part">
+      <h3>Secure access by company and role</h3>
+      <p class="muted" style="margin:0">Members see only their own company. Four roles: company lead, contributor, association admin and read-only analyst.</p>
+      <ul><li>Lead submits; contributor fills in but cannot submit</li><li>Sign-in lockout after 5 failed attempts, per-address throttle</li><li>Sessions in HttpOnly, SameSite=Strict cookies, 8-hour expiry</li><li>Passwords hashed with PBKDF2-SHA256, 600,000 iterations</li></ul>
+      <p class="proof">Measured: 105 role-by-endpoint checks against the server, every one as specified, plus a cross-company access test.</p>
+      <a class="btn sm" href="app.html#/login?as=priya&next=%2Fhome">Sign in as the company lead</a>
+    </article>
+    <article class="part">
+      <h3>Benchmarks that match Excel</h3>
+      <p class="muted" style="margin:0">Stored by year and compared against all participants or a peer group. Average, median, 25th and 75th percentiles, percentile rank and year-on-year change.</p>
+      <ul><li>Same methods as Excel: AVERAGE, MEDIAN, PERCENTILE.INC, PERCENTRANK.INC</li><li>Peer groups by sales band and industry, defined by admins</li><li>Trends follow the measure across reworded questions</li><li>Members get their own percentile, never anyone else’s</li></ul>
+      <p class="proof">Measured: 6,000 statistics on 1,000 random datasets matched LibreOffice Calc (largest difference 5e-15).</p>
+      <a class="btn sm" href="app.html#/login?as=priya&next=%2Fdashboard">See the member dashboard</a>
+    </article>
+    <article class="part">
+      <h3>Dashboards, PDF and Excel</h3>
+      <p class="muted" style="margin:0">An interactive table of every measure with the member’s position, a trend chart for each one, and reports to download.</p>
+      <ul><li>Range bars show the middle half and the 10th to 90th</li><li>Trend chart with hover values and a table view</li><li>PDF report with charts, definitions and the rules</li><li>Excel workbook for members; full Excel export for staff</li></ul>
+      <p class="proof">Measured: the 4-page PDF and the member workbook contain none of the other 41 company names; 220 live formulas in the staff export recalculated with 0 differences.</p>
+      <a class="btn sm" href="app.html#/login?as=priya&next=%2Freports">Download a report</a>
+    </article>
+    <article class="part">
+      <h3>Confidential by design</h3>
+      <p class="muted" style="margin:0">Answers are encrypted field by field. Only group figures leave the server, and small groups are hidden in a way that cannot be undone by subtraction.</p>
+      <ul><li>AES-256-GCM per answer, bound to company, year and measure</li><li>Yearly data keys wrapped by a master key (Key Vault in production)</li><li>Groups under 5 hidden; 10th and 90th need 10; min and max never shown</li><li>Complementary hiding when a split could reveal a hidden group</li></ul>
+      <p class="proof">Measured: 0 of 195 answers readable in the database file. Company figures another member could work out exactly: 20 with no rules, 20 with a minimum group size alone, 0 with complementary hiding.</p>
+      <a class="btn sm" href="app.html#/login?as=dana&next=%2Fadmin%2Fbenchmarks%3Fyear%3D2023%26mode%3Dpublished">See hidden cells as the admin</a>
+    </article>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="shots-h">
+  <h2 id="shots-h">What staff and members see</h2>
+  <div class="diagrams">
+    <figure class="diagram"><img src="img/builder.png" width="2040" height="1290" alt="Survey builder with sections, questions, move buttons and validation rules." loading="lazy"><figcaption>The admin builder. Questions are tied to measures, so rewording keeps the trend.</figcaption></figure>
+    <figure class="diagram"><img src="img/publish.png" width="2040" height="1290" alt="Admin benchmark matrix by peer group, with small groups shown as hidden." loading="lazy"><figcaption>Before publishing, staff see every peer group and which ones the rules hide.</figcaption></figure>
+    <figure class="diagram"><img src="img/survey.png" width="2040" height="1530" alt="Survey section with last year's answers and an out-of-range value flagged." loading="lazy"><figcaption>Checks appear as people type; last year’s answer sits under each question.</figcaption></figure>
+    <figure class="diagram"><img src="img/trend.png" alt="Trend chart of one measure over five years, company against peer median." loading="lazy"><figcaption>Trends follow the measure across years, even when the question was reworded.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="measured" aria-labelledby="m-h">
+  <h2 id="m-h">Measured</h2>
+  <p class="sub">Run on 2026-11-20 with Node 22.23.4, headless Chromium and LibreOffice 24.2.7.2. Scripts and raw results are in the kit.</p>
+  <div class="tablewrap"><table class="t measured"><tbody>
+    <tr><th scope="row">Automated tests</th><td>21 passed, 0 failed (unit tests and a real server over HTTP)</td></tr>
+    <tr><th scope="row">Safeguards deliberately broken to check the tests notice</th><td>13 of 13 caught</td></tr>
+    <tr><th scope="row">Browser walk-through of the whole cycle</th><td>13 of 13 steps passed, no console errors under the production security policy</td></tr>
+    <tr><th scope="row">Role-by-endpoint access checks</th><td>105 of 105 as specified</td></tr>
+    <tr><th scope="row">Answers readable in the database file</th><td>0 of 195</td></tr>
+    <tr><th scope="row">Exact company figures recoverable by another member</th><td>20 with no rules; 20 with a minimum group size alone; 0 with complementary hiding (2022 to 2025, 320 published cells)</td></tr>
+    <tr><th scope="row">Statistics against LibreOffice Calc</th><td>6,000 of 6,000 match on 1,000 random datasets (largest relative difference 5e-15)</td></tr>
+    <tr><th scope="row">Percentile rank of a member’s own value against LibreOffice</th><td>302 identical, 193 differ only in the last digit (Excel truncates, LibreOffice rounds), 0 other</td></tr>
+    <tr><th scope="row">Staff export formulas recalculated in LibreOffice</th><td>220 formulas, 0 differences</td></tr>
+    <tr><th scope="row">First visit, including building the demo database</th><td>1.5 s</td></tr>
+    <tr><th scope="row">Benchmarks request on the server, median of 200</th><td>2.47 ms (95th percentile 7.74 ms, no network)</td></tr>
+    <tr><th scope="row">Publishing a year (computing and storing every cell)</th><td>145 ms on the server</td></tr>
+    <tr><th scope="row">Accessibility scan (axe) of every screen</th><td>0 violations across 15 screens; 15 screens checked at 390 px wide, 0 overflowing</td></tr>
+  </tbody></table></div>
+  <p class="hint">Not measured: real member data or the association’s own workbooks, load from many simultaneous users, an outside security test, and Excel itself (formulas were recalculated in LibreOffice; Excel’s rounding of percentile rank is checked against Microsoft’s documented examples).</p>
+</section>
+
+<section class="band" id="architecture" aria-labelledby="a-h">
+  <h2 id="a-h">Architecture</h2>
+  <p class="sub">In production this is one Node web app on Azure App Service with Azure SQL and Key Vault. The demo runs the same core code in a browser worker on an in-browser database, so it needs no server.</p>
+  <div class="diagrams">
+    <figure class="diagram"><a href="img/diagrams/architecture.png"><img src="img/diagrams/architecture.png" alt="Architecture: members and staff reach one Azure App Service; a shared core handles surveys, benchmarks, confidentiality and roles; data in Azure SQL with keys in Key Vault." loading="lazy"></a><figcaption>System architecture. Select to open full size.</figcaption></figure>
+    <figure class="diagram"><a href="img/diagrams/pipeline.png"><img src="img/diagrams/pipeline.png" alt="Pipeline from submission through three confidentiality gates to the published snapshot and member reports." loading="lazy"></a><figcaption>From submission to published benchmarks, with the three confidentiality gates</figcaption></figure>
+    <figure class="diagram wide"><a href="img/diagrams/data-model.png"><img src="img/diagrams/data-model.png" alt="Data model: companies, users, surveys, sections, questions, measures, responses, encrypted values, snapshots and audit log." loading="lazy"></a><figcaption>Data model. Measures are separate from questions, so trends survive rewording.</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="documents" aria-labelledby="d-h">
+  <h2 id="d-h">Documents</h2>
+  <p class="sub">Ten short technical documents behind the demo.</p>
+  <ol class="docs">
+    <li><a href="docs/01-system-architecture.png">System architecture</a> <span class="muted">(image)</span></li>
+    <li><a href="docs/02-data-model.png">Data model</a> <span class="muted">(image)</span></li>
+    <li><a href="docs/03-benchmark-pipeline.png">Benchmark pipeline and confidentiality gates</a> <span class="muted">(image)</span></li>
+    <li><a href="docs/04-technology-and-running-costs.pdf">Technology choice and running costs</a> <span class="muted">(PDF)</span></li>
+    <li><a href="docs/05-security-and-confidentiality.pdf">Security and confidentiality model</a> <span class="muted">(PDF)</span></li>
+    <li><a href="docs/06-role-permissions.xlsx">Role permissions matrix</a> <span class="muted">(Excel)</span></li>
+    <li><a href="docs/07-benchmark-calculations.xlsx">Benchmark calculation workbook</a> <span class="muted">(Excel)</span></li>
+    <li><a href="docs/08-workbook-migration-plan.pdf">Moving the existing workbooks in</a> <span class="muted">(PDF)</span></li>
+    <li><a href="docs/09-requirements-traceability.xlsx">Requirements traceability</a> <span class="muted">(Excel)</span></li>
+    <li><a href="docs/10-development-plan.pdf">Development plan</a> <span class="muted">(PDF)</span></li>
+  </ol>
+</section>
+</main>
+<footer class="foot">Prepared by Joe. Demo data is invented; no real company appears.</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "deduction-benchmarking-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static demo of a secure benchmarking survey and analytics platform. Runs entirely in the browser with invented data.",
+  "license": "UNLICENSED"
+}
